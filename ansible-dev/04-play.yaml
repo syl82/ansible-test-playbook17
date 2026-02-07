@@ -1,0 +1,25 @@
+---
+- hosts: db
+  become: yes
+  ignore_errors: yes
+  vars: 
+    l_name: nick
+  tasks:
+    - name: check uptime
+      command: uptime
+      command: free -m
+      register: mem_output
+    - name: Display memory output
+      debug:
+          var: mem_output.stdout
+    - name: Display vars      
+      debug:
+        var: l_name
+    - name: debug module
+      debug:
+       msg: "hello from italy"
+    - name : create file
+      file:
+          path: /tmp/test
+          state: touch
+      register: file_output
